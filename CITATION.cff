@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this dataset, please cite it as below and link https://iplt20players.com/data."
+title: "IPL auction dataset 2018-2027"
+type: dataset
+authors:
+  - name: "iplt20players.com"
+version: 1.0.0
+date-released: 2026-12-17
+license: CC-BY-4.0
+url: "https://iplt20players.com/data"
+repository-code: "https://github.com/iplt20players/ipl-auction-dataset"
+keywords:
+  - IPL
+  - cricket
+  - auction
+  - dataset

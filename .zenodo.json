@@ -1,0 +1,9 @@
+{
+  "title": "IPL auction dataset 2018-2027",
+  "upload_type": "dataset",
+  "version": "1.0.0",
+  "description": "<p>Every IPL contract from 2018 to 2027 beside what the player did that season, and how hard each franchise bid for every player sold at the auctions of those years. Three CSV files that join on player_id: players.csv, player_seasons.csv (price, price history and value for money) and auction_bids.csv (the bidding war).</p><p>By <a href=\"https://iplt20players.com\">iplt20players.com</a>. The dataset's page, with every column defined: <a href=\"https://iplt20players.com/data\">https://iplt20players.com/data</a>. Match figures are worked out from Cricsheet's ball-by-ball data (ODC-BY).</p>",
+  "creators": [{ "name": "iplt20players.com" }],
+  "license": "cc-by-4.0",
+  "keywords": ["IPL", "Indian Premier League", "cricket", "auction", "sports analytics", "T20"]
+}
