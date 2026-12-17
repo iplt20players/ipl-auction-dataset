@@ -1,0 +1,331 @@
+{
+  "title": "IPL Auction Dataset 2018-2027 (iplt20players.com)",
+  "subtitle": "Every IPL contract and auction bid, beside each season's runs and wickets",
+  "description": "# IPL auction dataset 2018-2027\n\nEvery IPL contract from 2018 to 2027 beside what the player did that season, and how hard each franchise bid for every player sold at the auctions of those years. Version 1, from the data of 2026-12-16. By [iplt20players.com](https://iplt20players.com), under CC BY 4.0.\n\nThe same files are on the dataset's page, https://iplt20players.com/data, on GitHub, https://github.com/iplt20players/ipl-auction-dataset, and on Kaggle, https://www.kaggle.com/datasets/qrjcz56mnjrxb/ipl-auction-dataset.\n\n## What it answers\n\n- **Who was worth the money.** `player_seasons.csv` puts each player's price beside his matches, runs and wickets that season, his rate against the IPL in the same overs, and what he cost per match, per run and per wicket.\n- **How hard teams fought.** `auction_bids.csv` has a row for every franchise that bid for each player sold at the 10 auctions from 2018 to 2027: how many bids it made, how far it went, and whether it won or came second.\n- **Who rose and who fell.** Each season's price sits beside the season before's, with the change in lakh and in percent.\n\nThe three files join on `player_id`, and `player_seasons.csv` and `auction_bids.csv` on `season` and `player_id` as well.\n\n## Files\n\n| File | Rows | One row per | What it holds |\n|---|---|---|---|\n| `players.csv` | 621 | One player | Every player the other two files name: who he is and his ids elsewhere. |\n| `player_seasons.csv` | 2,237 | One player and season | Value for money and price history: each player's contract in a season beside what he did in it. |\n| `auction_bids.csv` | 1,944 | One sale and bidding team | The bidding war: every franchise that bid for each player sold at an auction. |\n\n`datapackage.json` describes the same files and columns as a [Frictionless Data Package](https://specs.frictionlessdata.io/data-package/); `dataset-metadata.json` is the same for Kaggle.\n\n### players.csv\n\n| Column | Type | Meaning |\n|---|---|---|\n| `player_id` | integer | The player's id on iplt20players.com. |\n| `name` | string | The name the site uses for him. |\n| `full_name` | string | His full name, where known. |\n| `country` | string | The country he plays for, or is from. |\n| `role` | string | Batter, Wicketkeeper, Bowler, All-rounder, Batting all-rounder or Bowling all-rounder. |\n| `born` | date | Date of birth, YYYY-MM-DD. |\n| `batting_hand` | string | right or left. |\n| `bowling_style` | string | As in \"Right-arm fast\". |\n| `bowling_kind` | string | pace or spin. |\n| `cricsheet_id` | string | His identifier in Cricsheet's people register. |\n| `espncricinfo_id` | integer | His player id on ESPNcricinfo. |\n| `wikidata_id` | string | His Wikidata item, as in \"Q1234\". |\n| `url` | string | His page on iplt20players.com; empty for a player with no page. |\n\n### player_seasons.csv\n\n| Column | Type | Meaning |\n|---|---|---|\n| `season` | integer | The IPL season, 2018 to 2027. |\n| `player_id` | integer | players.csv's player_id. |\n| `name` | string | The player's name, for reading. |\n| `team` | string | The franchise's code, the same in every season (PBKS for Kings XI Punjab too): the team of his contract, or of most of his matches when he had none. |\n| `team_name` | string | The franchise's name that season. |\n| `price_lakh` | integer | What he was paid that season, in lakh (100 lakh is 1 crore). |\n| `price_rupees` | integer | The same price in rupees. |\n| `purse_lakh` | integer | What the contract took from the team's purse, in lakh, where it differs from the pay: an overseas buy above the mini-auction cap, whose bid the purse pays while he is paid the cap. Empty elsewhere. |\n| `how` | string | How he came to hold the contract: auction, rtm (right to match at the auction), retained, draft (picked by a new franchise before a mega auction), traded, replacement, carried (kept from the season before between mega auctions). Empty when he played with no contract in the data. |\n| `contract_since` | integer | The season the contract began; a carried or retained contract keeps it. |\n| `previous_price_lakh` | integer | His price the season before, in lakh, with any team. Empty when he had no contract then. |\n| `price_change_lakh` | integer | price_lakh less previous_price_lakh. |\n| `price_change_pct` | integer | The change as a whole percent of previous_price_lakh. |\n| `left_ipl` | string | 2027 only: retired, or withdrew (left the IPL to play elsewhere) after his team kept or bought him. Empty elsewhere. |\n| `team_matches` | integer | The matches his team played that season, play-offs included. |\n| `matches` | integer | The matches he played that season, for any team. |\n| `runs` | integer | Runs he scored. |\n| `balls_faced` | integer | Balls he faced. |\n| `strike_rate` | number | Runs per 100 balls faced, two decimals. |\n| `bat_vs_league_pct` | integer | His strike rate against the IPL's batters' in the same overs that season, as a whole percent above (+) or below (-). Read it with balls_faced. |\n| `wickets` | integer | Wickets he took. |\n| `balls_bowled` | integer | Legal balls he bowled. |\n| `overs` | string | The same balls in overs, cricket's way: 47.2 is 47 overs and 2 balls. |\n| `runs_conceded` | integer | Runs off his bowling, wides and no-balls included. |\n| `economy` | number | Runs conceded per over, two decimals. |\n| `bowl_vs_league_pct` | integer | How much cheaper than the IPL's bowlers in the same overs that season he was, as a whole percent: +8 is 8% fewer runs per ball, -5 is 5% more. Read it with balls_bowled. |\n| `catches` | integer | Catches he held, as a wicketkeeper too. |\n| `rupees_per_match` | integer | price_rupees per match he played. Empty when he played none. |\n| `rupees_per_run` | integer | price_rupees per run he scored. Empty with no runs. |\n| `rupees_per_wicket` | integer | price_rupees per wicket he took. Empty with no wickets. |\n\n### auction_bids.csv\n\n| Column | Type | Meaning |\n|---|---|---|\n| `season` | integer | The auction's season, 2018 to 2027. |\n| `player_id` | integer | players.csv's player_id. |\n| `name` | string | The player's name, for reading. |\n| `set` | string | The auction set he was called in, as the official list prints it (\"BA1\"). 2027 only. |\n| `base_price_lakh` | integer | His base price, in lakh. 2027 only. |\n| `result` | string | sold: the file holds sales only. |\n| `sold_price_lakh` | integer | The winning bid, in lakh. For an overseas buy above the mini-auction cap his pay is the cap (player_seasons.csv's price_lakh). |\n| `winner` | string | The buying franchise's code. |\n| `rtm` | boolean | The winner used a right to match to keep its former player. |\n| `bidders` | integer | How many franchises bid for him, the winner included. |\n| `bidding_team` | string | The franchise this row is about. |\n| `team_bids` | integer | How many bids it made for him. |\n| `team_last_bid_lakh` | integer | Its highest bid for him, in lakh. |\n| `won` | boolean | This franchise bought him. |\n| `underbidder` | boolean | This franchise lost with the highest bid of the losers. |\n\n## Units\n\n- Money is in lakh, as the IPL announces it: 1 lakh is ₹100,000 and 100 lakh is ₹1 crore (₹10 million). `price_rupees` and the `rupees_per_` columns are in rupees.\n- Teams are franchise codes that stay the same through renamings: `DC` is Delhi Daredevils in 2018, `PBKS` is Kings XI Punjab until 2020, `RCB` is Royal Challengers Bangalore until 2023. `team_name` gives each season's name.\n- Rates have two decimals. An empty cell is a missing value; booleans are `true` and `false`.\n\n## Rate against the IPL in the same overs\n\nBatting got faster across these seasons, so a strike rate of 140 meant more in 2018 than in 2026. `bat_vs_league_pct` compares a batter's runs with what the IPL's batters scored that season from the same number of balls in the same phases (powerplay, overs 1-6; middle, 7-15; death, 16-20). +20 means he scored 20% faster than the IPL did in the overs he batted. `bowl_vs_league_pct` does the same for runs conceded per legal ball, signed so that + is better: +10 means 10% cheaper than the IPL's bowlers in the same overs.\n\nIt is the measure my comparison pages rank on (https://iplt20players.com/players/compare), here for one season at a time. A season of 12 balls can read +80 or -60, so read it with `balls_faced` or `balls_bowled`: my pages rank a career only from 500 balls faced or 600 bowled.\n\n## Coverage and gaps\n\n- Prices from 2018 to 2027; performance from 2018 to 2026. The 2027 rows have prices and no figures: the season has not been played.\n- A season's figures are for all his matches that season, play-offs included. `team_matches` counts his contract team's matches.\n- From 2025 every squad member has a contract. Before 2025 the contracts cover auction buys, mega-auction retentions and what follows from them, and a replacement signing has none, since no source I hold gives its fee: 147 rows are a player who played with no contract, with `how` and the price columns empty.\n- Set and base price come from the official auction list, which I hold for 2027 only.\n- `auction_bids.csv` holds sales only (1,027 of them): unsold players drew no bids. Tejasvi Dahiya (KKR, 2026) has no bids in the feed and so no row.\n- 62 of the 621 players have no page on the site (bought, never played): their `url` is empty.\n- Retirements and withdrawals after the 2027 auction are in `left_ipl`; the contract stays as it was.\n- This is a one-off snapshot. I fix errors in a new version and don't promise updates.\n\n## Sources and credit\n\n- Ball-by-ball data: [Cricsheet](https://cricsheet.org), under the [Open Data Commons Attribution License](https://opendatacommons.org/licenses/by/1-0/) (ODC-BY). Every match figure here is worked out from it.\n- Auction sales and bids, and player profiles (birth date, batting hand, bowling style): [Cricbuzz](https://www.cricbuzz.com).\n- Retentions, trades, squads and the 2027 auction list: [IPLT20.com](https://www.iplt20.com), kept by hand where no feed gives them.\n- Full names, Wikidata ids and the profile facts Cricbuzz lacks: [Wikidata](https://www.wikidata.org). ESPNcricinfo and Cricsheet ids: Cricsheet's people register.\n\nThe contracts are my own records, built from these sources. Every source the site uses is on https://iplt20players.com/about#sources.\n\n## Licence\n\n[Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) (CC BY 4.0): `LICENSE` holds the legal code. You may share and adapt the data for any purpose, commercial included, if you credit iplt20players.com and link https://iplt20players.com/data. Credit Cricsheet too when you use the match figures.\n\n## Cite as\n\niplt20players.com (2026). IPL auction dataset 2018-2027, version 1 [Data set]. https://iplt20players.com/data. Licensed under CC BY 4.0.\n",
+  "id": "qrjcz56mnjrxb/ipl-auction-dataset",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0"
+    }
+  ],
+  "keywords": [
+    "cricket",
+    "sports"
+  ],
+  "resources": [
+    {
+      "path": "players.csv",
+      "description": "Every player the other two files name: who he is and his ids elsewhere.",
+      "schema": {
+        "fields": [
+          {
+            "name": "player_id",
+            "description": "The player's id on iplt20players.com.",
+            "type": "integer"
+          },
+          {
+            "name": "name",
+            "description": "The name the site uses for him.",
+            "type": "string"
+          },
+          {
+            "name": "full_name",
+            "description": "His full name, where known.",
+            "type": "string"
+          },
+          {
+            "name": "country",
+            "description": "The country he plays for, or is from.",
+            "type": "string"
+          },
+          {
+            "name": "role",
+            "description": "Batter, Wicketkeeper, Bowler, All-rounder, Batting all-rounder or Bowling all-rounder.",
+            "type": "string"
+          },
+          {
+            "name": "born",
+            "description": "Date of birth, YYYY-MM-DD.",
+            "type": "datetime"
+          },
+          {
+            "name": "batting_hand",
+            "description": "right or left.",
+            "type": "string"
+          },
+          {
+            "name": "bowling_style",
+            "description": "As in \"Right-arm fast\".",
+            "type": "string"
+          },
+          {
+            "name": "bowling_kind",
+            "description": "pace or spin.",
+            "type": "string"
+          },
+          {
+            "name": "cricsheet_id",
+            "description": "His identifier in Cricsheet's people register.",
+            "type": "string"
+          },
+          {
+            "name": "espncricinfo_id",
+            "description": "His player id on ESPNcricinfo.",
+            "type": "integer"
+          },
+          {
+            "name": "wikidata_id",
+            "description": "His Wikidata item, as in \"Q1234\".",
+            "type": "string"
+          },
+          {
+            "name": "url",
+            "description": "His page on iplt20players.com; empty for a player with no page.",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "path": "player_seasons.csv",
+      "description": "Value for money and price history: each player's contract in a season beside what he did in it.",
+      "schema": {
+        "fields": [
+          {
+            "name": "season",
+            "description": "The IPL season, 2018 to 2027.",
+            "type": "integer"
+          },
+          {
+            "name": "player_id",
+            "description": "players.csv's player_id.",
+            "type": "integer"
+          },
+          {
+            "name": "name",
+            "description": "The player's name, for reading.",
+            "type": "string"
+          },
+          {
+            "name": "team",
+            "description": "The franchise's code, the same in every season (PBKS for Kings XI Punjab too): the team of his contract, or of most of his matches when he had none.",
+            "type": "string"
+          },
+          {
+            "name": "team_name",
+            "description": "The franchise's name that season.",
+            "type": "string"
+          },
+          {
+            "name": "price_lakh",
+            "description": "What he was paid that season, in lakh (100 lakh is 1 crore).",
+            "type": "integer"
+          },
+          {
+            "name": "price_rupees",
+            "description": "The same price in rupees.",
+            "type": "integer"
+          },
+          {
+            "name": "purse_lakh",
+            "description": "What the contract took from the team's purse, in lakh, where it differs from the pay: an overseas buy above the mini-auction cap, whose bid the purse pays while he is paid the cap. Empty elsewhere.",
+            "type": "integer"
+          },
+          {
+            "name": "how",
+            "description": "How he came to hold the contract: auction, rtm (right to match at the auction), retained, draft (picked by a new franchise before a mega auction), traded, replacement, carried (kept from the season before between mega auctions). Empty when he played with no contract in the data.",
+            "type": "string"
+          },
+          {
+            "name": "contract_since",
+            "description": "The season the contract began; a carried or retained contract keeps it.",
+            "type": "integer"
+          },
+          {
+            "name": "previous_price_lakh",
+            "description": "His price the season before, in lakh, with any team. Empty when he had no contract then.",
+            "type": "integer"
+          },
+          {
+            "name": "price_change_lakh",
+            "description": "price_lakh less previous_price_lakh.",
+            "type": "integer"
+          },
+          {
+            "name": "price_change_pct",
+            "description": "The change as a whole percent of previous_price_lakh.",
+            "type": "integer"
+          },
+          {
+            "name": "left_ipl",
+            "description": "2027 only: retired, or withdrew (left the IPL to play elsewhere) after his team kept or bought him. Empty elsewhere.",
+            "type": "string"
+          },
+          {
+            "name": "team_matches",
+            "description": "The matches his team played that season, play-offs included.",
+            "type": "integer"
+          },
+          {
+            "name": "matches",
+            "description": "The matches he played that season, for any team.",
+            "type": "integer"
+          },
+          {
+            "name": "runs",
+            "description": "Runs he scored.",
+            "type": "integer"
+          },
+          {
+            "name": "balls_faced",
+            "description": "Balls he faced.",
+            "type": "integer"
+          },
+          {
+            "name": "strike_rate",
+            "description": "Runs per 100 balls faced, two decimals.",
+            "type": "decimal"
+          },
+          {
+            "name": "bat_vs_league_pct",
+            "description": "His strike rate against the IPL's batters' in the same overs that season, as a whole percent above (+) or below (-). Read it with balls_faced.",
+            "type": "integer"
+          },
+          {
+            "name": "wickets",
+            "description": "Wickets he took.",
+            "type": "integer"
+          },
+          {
+            "name": "balls_bowled",
+            "description": "Legal balls he bowled.",
+            "type": "integer"
+          },
+          {
+            "name": "overs",
+            "description": "The same balls in overs, cricket's way: 47.2 is 47 overs and 2 balls.",
+            "type": "string"
+          },
+          {
+            "name": "runs_conceded",
+            "description": "Runs off his bowling, wides and no-balls included.",
+            "type": "integer"
+          },
+          {
+            "name": "economy",
+            "description": "Runs conceded per over, two decimals.",
+            "type": "decimal"
+          },
+          {
+            "name": "bowl_vs_league_pct",
+            "description": "How much cheaper than the IPL's bowlers in the same overs that season he was, as a whole percent: +8 is 8% fewer runs per ball, -5 is 5% more. Read it with balls_bowled.",
+            "type": "integer"
+          },
+          {
+            "name": "catches",
+            "description": "Catches he held, as a wicketkeeper too.",
+            "type": "integer"
+          },
+          {
+            "name": "rupees_per_match",
+            "description": "price_rupees per match he played. Empty when he played none.",
+            "type": "integer"
+          },
+          {
+            "name": "rupees_per_run",
+            "description": "price_rupees per run he scored. Empty with no runs.",
+            "type": "integer"
+          },
+          {
+            "name": "rupees_per_wicket",
+            "description": "price_rupees per wicket he took. Empty with no wickets.",
+            "type": "integer"
+          }
+        ]
+      }
+    },
+    {
+      "path": "auction_bids.csv",
+      "description": "The bidding war: every franchise that bid for each player sold at an auction.",
+      "schema": {
+        "fields": [
+          {
+            "name": "season",
+            "description": "The auction's season, 2018 to 2027.",
+            "type": "integer"
+          },
+          {
+            "name": "player_id",
+            "description": "players.csv's player_id.",
+            "type": "integer"
+          },
+          {
+            "name": "name",
+            "description": "The player's name, for reading.",
+            "type": "string"
+          },
+          {
+            "name": "set",
+            "description": "The auction set he was called in, as the official list prints it (\"BA1\"). 2027 only.",
+            "type": "string"
+          },
+          {
+            "name": "base_price_lakh",
+            "description": "His base price, in lakh. 2027 only.",
+            "type": "integer"
+          },
+          {
+            "name": "result",
+            "description": "sold: the file holds sales only.",
+            "type": "string"
+          },
+          {
+            "name": "sold_price_lakh",
+            "description": "The winning bid, in lakh. For an overseas buy above the mini-auction cap his pay is the cap (player_seasons.csv's price_lakh).",
+            "type": "integer"
+          },
+          {
+            "name": "winner",
+            "description": "The buying franchise's code.",
+            "type": "string"
+          },
+          {
+            "name": "rtm",
+            "description": "The winner used a right to match to keep its former player.",
+            "type": "boolean"
+          },
+          {
+            "name": "bidders",
+            "description": "How many franchises bid for him, the winner included.",
+            "type": "integer"
+          },
+          {
+            "name": "bidding_team",
+            "description": "The franchise this row is about.",
+            "type": "string"
+          },
+          {
+            "name": "team_bids",
+            "description": "How many bids it made for him.",
+            "type": "integer"
+          },
+          {
+            "name": "team_last_bid_lakh",
+            "description": "Its highest bid for him, in lakh.",
+            "type": "integer"
+          },
+          {
+            "name": "won",
+            "description": "This franchise bought him.",
+            "type": "boolean"
+          },
+          {
+            "name": "underbidder",
+            "description": "This franchise lost with the highest bid of the losers.",
+            "type": "boolean"
+          }
+        ]
+      }
+    }
+  ]
+}
