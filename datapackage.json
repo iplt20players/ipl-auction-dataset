@@ -1,0 +1,485 @@
+{
+  "profile": "tabular-data-package",
+  "name": "ipl-auction-and-value-2018-2027",
+  "id": "https://iplt20players.com/data",
+  "title": "IPL auction dataset 2018-2027",
+  "description": "Every IPL contract from 2018 to 2027 beside what the player did that season, and how hard each franchise bid for every player sold at the auctions of those years.",
+  "version": "1.0.0",
+  "created": "2026-12-17T00:00:00Z",
+  "homepage": "https://iplt20players.com/data",
+  "keywords": [
+    "IPL",
+    "cricket",
+    "auction",
+    "T20"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/",
+      "title": "Creative Commons Attribution 4.0 International"
+    }
+  ],
+  "contributors": [
+    {
+      "title": "iplt20players.com",
+      "path": "https://iplt20players.com",
+      "role": "author"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Cricsheet",
+      "path": "https://cricsheet.org"
+    },
+    {
+      "title": "Cricbuzz",
+      "path": "https://www.cricbuzz.com"
+    },
+    {
+      "title": "IPLT20.com",
+      "path": "https://www.iplt20.com"
+    },
+    {
+      "title": "Wikidata",
+      "path": "https://www.wikidata.org"
+    }
+  ],
+  "resources": [
+    {
+      "name": "players",
+      "path": "players.csv",
+      "profile": "tabular-data-resource",
+      "title": "Players",
+      "description": "Every player the other two files name: who he is and his ids elsewhere.",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 99864,
+      "hash": "sha256:7f704a9f6e454cfc063004101d7c3581bea84618cc424b42fd02e4636aae88db",
+      "schema": {
+        "fields": [
+          {
+            "name": "player_id",
+            "title": "Site's player id",
+            "type": "integer",
+            "description": "The player's id on iplt20players.com."
+          },
+          {
+            "name": "name",
+            "title": "Name",
+            "type": "string",
+            "description": "The name the site uses for him."
+          },
+          {
+            "name": "full_name",
+            "title": "Full name",
+            "type": "string",
+            "description": "His full name, where known."
+          },
+          {
+            "name": "country",
+            "title": "Country",
+            "type": "string",
+            "description": "The country he plays for, or is from."
+          },
+          {
+            "name": "role",
+            "title": "Role",
+            "type": "string",
+            "description": "Batter, Wicketkeeper, Bowler, All-rounder, Batting all-rounder or Bowling all-rounder."
+          },
+          {
+            "name": "born",
+            "title": "Date of birth",
+            "type": "date",
+            "description": "Date of birth, YYYY-MM-DD."
+          },
+          {
+            "name": "batting_hand",
+            "title": "Batting hand",
+            "type": "string",
+            "description": "right or left."
+          },
+          {
+            "name": "bowling_style",
+            "title": "Bowling style",
+            "type": "string",
+            "description": "As in \"Right-arm fast\"."
+          },
+          {
+            "name": "bowling_kind",
+            "title": "Pace or spin",
+            "type": "string",
+            "description": "pace or spin."
+          },
+          {
+            "name": "cricsheet_id",
+            "title": "Cricsheet id",
+            "type": "string",
+            "description": "His identifier in Cricsheet's people register."
+          },
+          {
+            "name": "espncricinfo_id",
+            "title": "ESPNcricinfo id",
+            "type": "integer",
+            "description": "His player id on ESPNcricinfo."
+          },
+          {
+            "name": "wikidata_id",
+            "title": "Wikidata id",
+            "type": "string",
+            "description": "His Wikidata item, as in \"Q1234\"."
+          },
+          {
+            "name": "url",
+            "title": "His page here",
+            "type": "string",
+            "description": "His page on iplt20players.com; empty for a player with no page."
+          }
+        ],
+        "missingValues": [
+          ""
+        ],
+        "primaryKey": [
+          "player_id"
+        ]
+      }
+    },
+    {
+      "name": "player_seasons",
+      "path": "player_seasons.csv",
+      "profile": "tabular-data-resource",
+      "title": "Player seasons",
+      "description": "Value for money and price history: each player's contract in a season beside what he did in it.",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 283341,
+      "hash": "sha256:1b76036b4e060797fec31c44b73b05e04d0cf15e8f744748e59fe278928823d4",
+      "schema": {
+        "fields": [
+          {
+            "name": "season",
+            "title": "Season",
+            "type": "integer",
+            "description": "The IPL season, 2018 to 2027."
+          },
+          {
+            "name": "player_id",
+            "title": "Site's player id",
+            "type": "integer",
+            "description": "players.csv's player_id."
+          },
+          {
+            "name": "name",
+            "title": "Name",
+            "type": "string",
+            "description": "The player's name, for reading."
+          },
+          {
+            "name": "team",
+            "title": "Team code",
+            "type": "string",
+            "description": "The franchise's code, the same in every season (PBKS for Kings XI Punjab too): the team of his contract, or of most of his matches when he had none."
+          },
+          {
+            "name": "team_name",
+            "title": "Team's name that season",
+            "type": "string",
+            "description": "The franchise's name that season."
+          },
+          {
+            "name": "price_lakh",
+            "title": "Price, lakh",
+            "type": "integer",
+            "description": "What he was paid that season, in lakh (100 lakh is 1 crore)."
+          },
+          {
+            "name": "price_rupees",
+            "title": "Price, rupees",
+            "type": "integer",
+            "description": "The same price in rupees."
+          },
+          {
+            "name": "purse_lakh",
+            "title": "Purse cost over the cap, lakh",
+            "type": "integer",
+            "description": "What the contract took from the team's purse, in lakh, where it differs from the pay: an overseas buy above the mini-auction cap, whose bid the purse pays while he is paid the cap. Empty elsewhere."
+          },
+          {
+            "name": "how",
+            "title": "How he got the contract",
+            "type": "string",
+            "description": "How he came to hold the contract: auction, rtm (right to match at the auction), retained, draft (picked by a new franchise before a mega auction), traded, replacement, carried (kept from the season before between mega auctions). Empty when he played with no contract in the data."
+          },
+          {
+            "name": "contract_since",
+            "title": "Contract's first season",
+            "type": "integer",
+            "description": "The season the contract began; a carried or retained contract keeps it."
+          },
+          {
+            "name": "previous_price_lakh",
+            "title": "Last season's price, lakh",
+            "type": "integer",
+            "description": "His price the season before, in lakh, with any team. Empty when he had no contract then."
+          },
+          {
+            "name": "price_change_lakh",
+            "title": "Change, lakh",
+            "type": "integer",
+            "description": "price_lakh less previous_price_lakh."
+          },
+          {
+            "name": "price_change_pct",
+            "title": "Change, %",
+            "type": "integer",
+            "description": "The change as a whole percent of previous_price_lakh."
+          },
+          {
+            "name": "left_ipl",
+            "title": "Retired or withdrew (2027)",
+            "type": "string",
+            "description": "2027 only: retired, or withdrew (left the IPL to play elsewhere) after his team kept or bought him. Empty elsewhere."
+          },
+          {
+            "name": "team_matches",
+            "title": "Team's matches",
+            "type": "integer",
+            "description": "The matches his team played that season, play-offs included."
+          },
+          {
+            "name": "matches",
+            "title": "Matches he played",
+            "type": "integer",
+            "description": "The matches he played that season, for any team."
+          },
+          {
+            "name": "runs",
+            "title": "Runs",
+            "type": "integer",
+            "description": "Runs he scored."
+          },
+          {
+            "name": "balls_faced",
+            "title": "Balls faced",
+            "type": "integer",
+            "description": "Balls he faced."
+          },
+          {
+            "name": "strike_rate",
+            "title": "Strike rate",
+            "type": "number",
+            "description": "Runs per 100 balls faced, two decimals."
+          },
+          {
+            "name": "bat_vs_league_pct",
+            "title": "Strike rate v IPL, %",
+            "type": "integer",
+            "description": "His strike rate against the IPL's batters' in the same overs that season, as a whole percent above (+) or below (-). Read it with balls_faced."
+          },
+          {
+            "name": "wickets",
+            "title": "Wickets",
+            "type": "integer",
+            "description": "Wickets he took."
+          },
+          {
+            "name": "balls_bowled",
+            "title": "Balls bowled",
+            "type": "integer",
+            "description": "Legal balls he bowled."
+          },
+          {
+            "name": "overs",
+            "title": "Overs",
+            "type": "string",
+            "description": "The same balls in overs, cricket's way: 47.2 is 47 overs and 2 balls."
+          },
+          {
+            "name": "runs_conceded",
+            "title": "Runs conceded",
+            "type": "integer",
+            "description": "Runs off his bowling, wides and no-balls included."
+          },
+          {
+            "name": "economy",
+            "title": "Economy",
+            "type": "number",
+            "description": "Runs conceded per over, two decimals."
+          },
+          {
+            "name": "bowl_vs_league_pct",
+            "title": "Cheaper than IPL, %",
+            "type": "integer",
+            "description": "How much cheaper than the IPL's bowlers in the same overs that season he was, as a whole percent: +8 is 8% fewer runs per ball, -5 is 5% more. Read it with balls_bowled."
+          },
+          {
+            "name": "catches",
+            "title": "Catches",
+            "type": "integer",
+            "description": "Catches he held, as a wicketkeeper too."
+          },
+          {
+            "name": "rupees_per_match",
+            "title": "Rupees per match",
+            "type": "integer",
+            "description": "price_rupees per match he played. Empty when he played none."
+          },
+          {
+            "name": "rupees_per_run",
+            "title": "Rupees per run",
+            "type": "integer",
+            "description": "price_rupees per run he scored. Empty with no runs."
+          },
+          {
+            "name": "rupees_per_wicket",
+            "title": "Rupees per wicket",
+            "type": "integer",
+            "description": "price_rupees per wicket he took. Empty with no wickets."
+          }
+        ],
+        "missingValues": [
+          ""
+        ],
+        "primaryKey": [
+          "season",
+          "player_id"
+        ],
+        "foreignKeys": [
+          {
+            "fields": "player_id",
+            "reference": {
+              "resource": "players",
+              "fields": "player_id"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "auction_bids",
+      "path": "auction_bids.csv",
+      "profile": "tabular-data-resource",
+      "title": "Auction bids",
+      "description": "The bidding war: every franchise that bid for each player sold at an auction.",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 130726,
+      "hash": "sha256:70b5c7f3bb077cadd51ab63709544d15d6b0443b39c1f1b972dc98d403c8eb2b",
+      "schema": {
+        "fields": [
+          {
+            "name": "season",
+            "title": "Season",
+            "type": "integer",
+            "description": "The auction's season, 2018 to 2027."
+          },
+          {
+            "name": "player_id",
+            "title": "Site's player id",
+            "type": "integer",
+            "description": "players.csv's player_id."
+          },
+          {
+            "name": "name",
+            "title": "Name",
+            "type": "string",
+            "description": "The player's name, for reading."
+          },
+          {
+            "name": "set",
+            "title": "Auction set (2027)",
+            "type": "string",
+            "description": "The auction set he was called in, as the official list prints it (\"BA1\"). 2027 only."
+          },
+          {
+            "name": "base_price_lakh",
+            "title": "Base price, lakh (2027)",
+            "type": "integer",
+            "description": "His base price, in lakh. 2027 only."
+          },
+          {
+            "name": "result",
+            "title": "Result",
+            "type": "string",
+            "description": "sold: the file holds sales only."
+          },
+          {
+            "name": "sold_price_lakh",
+            "title": "Winning bid, lakh",
+            "type": "integer",
+            "description": "The winning bid, in lakh. For an overseas buy above the mini-auction cap his pay is the cap (player_seasons.csv's price_lakh)."
+          },
+          {
+            "name": "winner",
+            "title": "Buyer",
+            "type": "string",
+            "description": "The buying franchise's code."
+          },
+          {
+            "name": "rtm",
+            "title": "Right to match",
+            "type": "boolean",
+            "description": "The winner used a right to match to keep its former player."
+          },
+          {
+            "name": "bidders",
+            "title": "Teams bidding",
+            "type": "integer",
+            "description": "How many franchises bid for him, the winner included."
+          },
+          {
+            "name": "bidding_team",
+            "title": "This row's team",
+            "type": "string",
+            "description": "The franchise this row is about."
+          },
+          {
+            "name": "team_bids",
+            "title": "Its bids",
+            "type": "integer",
+            "description": "How many bids it made for him."
+          },
+          {
+            "name": "team_last_bid_lakh",
+            "title": "Its last bid, lakh",
+            "type": "integer",
+            "description": "Its highest bid for him, in lakh."
+          },
+          {
+            "name": "won",
+            "title": "It won",
+            "type": "boolean",
+            "description": "This franchise bought him."
+          },
+          {
+            "name": "underbidder",
+            "title": "It came second",
+            "type": "boolean",
+            "description": "This franchise lost with the highest bid of the losers."
+          }
+        ],
+        "missingValues": [
+          ""
+        ],
+        "primaryKey": [
+          "season",
+          "player_id",
+          "bidding_team"
+        ],
+        "foreignKeys": [
+          {
+            "fields": "player_id",
+            "reference": {
+              "resource": "players",
+              "fields": "player_id"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
