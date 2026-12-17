@@ -5,6 +5,7 @@ type: dataset
 authors:
   - name: "iplt20players.com"
 version: 1.0.0
+doi: 10.5281/zenodo.25362035
 date-released: 2026-12-17
 license: CC-BY-4.0
 url: "https://iplt20players.com/data"

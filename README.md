@@ -1,8 +1,10 @@
 # IPL auction dataset 2018-2027
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25362035.svg)](https://doi.org/10.5281/zenodo.25362035)
+
 Every IPL contract from 2018 to 2027 beside what the player did that season, and how hard each franchise bid for every player sold at the auctions of those years. Version 1, from the data of 2026-12-16. By [iplt20players.com](https://iplt20players.com), under CC BY 4.0.
 
-The same files are on the dataset's page, https://iplt20players.com/data, on GitHub, https://github.com/iplt20players/ipl-auction-dataset, and on Kaggle, https://www.kaggle.com/datasets/qrjcz56mnjrxb/ipl-auction-dataset.
+The same files are on the dataset's page, https://iplt20players.com/data, on GitHub, https://github.com/iplt20players/ipl-auction-dataset, on Kaggle, https://www.kaggle.com/datasets/qrjcz56mnjrxb/ipl-auction-dataset, and on Zenodo, https://doi.org/10.5281/zenodo.25362034.
 
 ## What it answers
 
@@ -133,4 +135,4 @@ The contracts are my own records, built from these sources. Every source the sit
 
 ## Cite as
 
-iplt20players.com (2026). IPL auction dataset 2018-2027, version 1 [Data set]. https://iplt20players.com/data. Licensed under CC BY 4.0.
+iplt20players.com (2026). IPL auction dataset 2018-2027, version 1 [Data set]. https://iplt20players.com/data (DOI 10.5281/zenodo.25362035). Licensed under CC BY 4.0.
